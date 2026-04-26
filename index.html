@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Lecteur de résistances</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<main class="app">
+		<header class="app-header">
+			<h1 style="color:#2176c7;">Lecteur de résistances</h1>
+			<p class="subtitle" style="color:#2176c7;">Décodage par couleurs · 4 ou 5 bagues</p>
+		</header>
+
+		<section class="card band-count-section">
+			<label class="section-label" style="color:#2176c7;text-transform:capitalize;"><strong>Nombre de bagues</strong></label>
+			<div class="band-count" role="radiogroup" aria-label="Nombre de bagues">
+				<button type="button" class="band-count-btn active" data-count="4">4 bagues</button>
+				<button type="button" class="band-count-btn" data-count="5">5 bagues</button>
+			</div>
+		</section>
+
+		<section class="card resistor-section">
+			<div class="help-text" style="margin-bottom:1em;color:#4fc3f7;font-size:1.05em;">
+				<strong>En cliquant sur une bague, tu peux changer sa couleur.</strong>
+			</div>
+			<div id="resistor-stage" class="resistor-stage" aria-label="Résistance">
+				<p class="resistor-loading">Chargement…</p>
+			</div>
+
+			<div id="bands-controls" class="bands-controls" aria-label="Sélection des bagues"></div>
+		</section>
+
+		<section class="card value-section">
+			<div class="help-text" style="margin-bottom:1em;color:#4fc3f7;font-size:1.05em;">
+				<strong>Saisis une valeur pour voir les bagues de couleur.</strong>
+			</div>
+			<label class="section-label" for="value-input" style="color:#2176c7;text-transform:capitalize;"><strong>Valeur</strong></label>
+			<div class="value-row">
+				<input type="text" inputmode="decimal" id="value-input" class="value-input" placeholder="ex. 4700">
+				<select id="unit-select" class="value-select" aria-label="Unité">
+					<option value="1">Ω</option>
+					<option value="1000" selected>kΩ</option>
+					<option value="1000000">MΩ</option>
+					<option value="1000000000">GΩ</option>
+				</select>
+			</div>
+
+			<div class="extra-row">
+				<div class="extra-field">
+					<label for="tolerance-select" style="color:#2176c7;text-transform:capitalize;"><strong>Tolérance</strong></label>
+					<select id="tolerance-select" class="value-select"></select>
+				</div>
+			</div>
+
+			<div class="readout">
+				<span class="readout-label" style="color:#2176c7;text-transform:capitalize;"><strong>Lecture :</strong></span>
+				<span id="readout-value" class="readout-value">—</span>
+			</div>
+		</section>
+	</main>
+
+	<!-- popover sélecteur couleur -->
+	<div id="color-picker" class="color-picker" hidden role="dialog" aria-label="Sélectionner une couleur">
+		<div class="color-picker-header">
+			<span id="color-picker-title">Couleur</span>
+			<button type="button" id="color-picker-close" aria-label="Fermer">×</button>
+		</div>
+		<ul id="color-picker-list" class="color-picker-list"></ul>
+	</div>
+	<div id="color-picker-backdrop" class="color-picker-backdrop" hidden></div>
+
+	<script src="script.js"></script>
+</body>
+</html>
