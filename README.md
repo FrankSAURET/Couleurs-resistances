@@ -2,6 +2,10 @@
 
 Ce projet est une application web permettant de décoder la valeur des résistances à partir de leurs couleurs (4 ou 5 bagues).
 
+## Démo en ligne
+
+[Accéder à l'application sur GitHub Pages](https://franksauret.github.io/Couleurs-resistances/)
+
 ## Aperçu
 
 ![Aperçu de l'application](capture.webp)
